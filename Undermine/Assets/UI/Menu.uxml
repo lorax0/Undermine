@@ -1,0 +1,41 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Undermine.uss" />
+    <ui:VisualElement class="screen menu">
+        <ui:VisualElement class="backdrop" picking-mode="Ignore" />
+        <ui:VisualElement class="backdrop-fade" picking-mode="Ignore" />
+        <ui:VisualElement class="menu-content">
+            <ui:Label text="UNDERMINE" class="title" />
+            <ui:Label text="Clear the siege field. Mind the powder kegs." class="subtitle" />
+            <ui:VisualElement class="presets">
+                <ui:Button name="skirmish" class="card parchment">
+                    <ui:VisualElement class="card-icon" />
+                    <ui:Label text="Skirmish" class="card-title" />
+                    <ui:Label class="card-info" />
+                    <ui:Label class="card-best" />
+                </ui:Button>
+                <ui:Button name="siege" class="card parchment">
+                    <ui:VisualElement class="card-icon" />
+                    <ui:Label text="Siege" class="card-title" />
+                    <ui:Label class="card-info" />
+                    <ui:Label class="card-best" />
+                </ui:Button>
+                <ui:Button name="conquest" class="card parchment">
+                    <ui:VisualElement class="card-icon" />
+                    <ui:Label text="Conquest" class="card-title" />
+                    <ui:Label class="card-info" />
+                    <ui:Label class="card-best" />
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement class="parchment custom">
+                <ui:Label text="Custom" class="custom-title" />
+                <ui:VisualElement class="custom-sliders">
+                    <ui:SliderInt name="width" label="Width" low-value="5" high-value="30" value="16" show-input-field="true" />
+                    <ui:SliderInt name="height" label="Height" low-value="5" high-value="30" value="16" show-input-field="true" />
+                    <ui:SliderInt name="mines" label="Kegs" low-value="1" high-value="89" value="40" show-input-field="true" />
+                </ui:VisualElement>
+                <ui:Button name="start-custom" text="Start" class="wood-button" />
+            </ui:VisualElement>
+            <ui:Label text="Click: dig   ·   Right click or hold: plant a banner   ·   Click a number: dig around it" class="hint" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

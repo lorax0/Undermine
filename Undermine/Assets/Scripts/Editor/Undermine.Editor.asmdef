@@ -1,0 +1,19 @@
+{
+    "name": "Undermine.Editor",
+    "rootNamespace": "Undermine.EditorTools",
+    "references": [
+        "Undermine.Core",
+        "Undermine.Game"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

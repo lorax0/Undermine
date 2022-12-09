@@ -1,0 +1,50 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Undermine.uss" />
+    <ui:VisualElement class="screen game" picking-mode="Ignore">
+        <ui:VisualElement class="top-bar">
+            <ui:VisualElement class="bar-side">
+                <ui:Button name="menu" text="Menu" class="wood-button" />
+                <ui:Label name="difficulty" class="difficulty" />
+            </ui:VisualElement>
+            <ui:VisualElement class="bar-center">
+                <ui:VisualElement class="counter">
+                    <ui:VisualElement class="counter-icon keg" />
+                    <ui:Label name="mines-left" text="0" class="counter-value" />
+                </ui:VisualElement>
+                <ui:Button name="restart" tooltip="New field" class="icon-button" />
+                <ui:VisualElement class="counter">
+                    <ui:VisualElement class="counter-icon hourglass" />
+                    <ui:Label name="time" text="00:00" class="counter-value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="bar-side right">
+                <ui:VisualElement name="best" class="best">
+                    <ui:VisualElement class="counter-icon crown" />
+                    <ui:Label name="best-time" class="best-value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="overlay" class="overlay hidden">
+            <ui:VisualElement name="end-panel" class="parchment end-panel">
+                <ui:VisualElement class="result-icon" />
+                <ui:Label name="result-title" class="result-title" />
+                <ui:Label name="result-message" class="result-message" />
+                <ui:VisualElement class="stats">
+                    <ui:VisualElement class="stat">
+                        <ui:VisualElement class="stat-icon hourglass" />
+                        <ui:Label name="result-time" class="stat-value" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="best-row" class="stat">
+                        <ui:VisualElement class="stat-icon crown" />
+                        <ui:Label name="result-best" class="stat-value" />
+                        <ui:Label name="new-record" text="New record!" class="new-record" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="buttons">
+                    <ui:Button name="play-again" text="Play again" class="wood-button" />
+                    <ui:Button name="back-to-menu" text="Menu" class="wood-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

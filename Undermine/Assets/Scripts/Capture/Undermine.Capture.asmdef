@@ -1,0 +1,19 @@
+{
+    "name": "Undermine.Capture",
+    "rootNamespace": "Undermine.Capture",
+    "references": [
+        "Undermine.Core",
+        "Undermine.Game"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNDERMINE_CAPTURE"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

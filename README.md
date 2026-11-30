@@ -15,10 +15,13 @@ you dig up the field in front of a castle and try not to touch any of the powder
 
 - three difficulty levels (Skirmish 9×9, Siege 16×16, Conquest 30×16) and a custom field up to 30×30
 - the first dig is always safe and always opens an empty area
+- "No guessing" mode: every field can be cleared by logic alone, checked by a solver while the board is generated.
+  "Classic" mode keeps fully random boards
 - chording: click a revealed number (or use the middle button) to dig all its neighbours once the banners match
-- timer and best time per difficulty, saved between sessions
+- timer and best time per difficulty and mode, saved between sessions
 - works with a mouse and on touch screens (hold a field to plant a banner)
-- sound effects synthesized for the game (digging, banners, explosion, lute jingles)
+- sound effects synthesized for the game (digging, banners, explosion, lute jingles), with a mute button
+- keyboard shortcuts: `R` new field, `Esc` menu, `M` sound
 - the whole board logic is plain C# without Unity dependencies, covered by EditMode tests
 - UI built with UI Toolkit (UXML + USS)
 - WebGL build published to GitLab Pages from CI
@@ -34,6 +37,7 @@ you dig up the field in front of a castle and try not to touch any of the powder
 | Left click / tap | dig a field |
 | Right click, or hold for a moment | plant or remove a banner |
 | Left click on a number, or middle click | dig around the number when the banners around it match |
+| `R` / `Esc` / `M` | new field / back to the menu / sound on or off |
 
 ## How it works
 
@@ -41,7 +45,7 @@ The game is split into three assemblies:
 
 | Assembly | Folder | Contents |
 |----------|--------|----------|
-| `Undermine.Core` | `Assets/Scripts/Core` | `Board`, `Difficulty`, `TimeFormat`. No `UnityEngine` reference (`noEngineReferences`). |
+| `Undermine.Core` | `Assets/Scripts/Core` | `Board`, `Solver`, `Difficulty`, `TimeFormat`. No `UnityEngine` reference (`noEngineReferences`). |
 | `Undermine.Game` | `Assets/Scripts/{Gameplay,Menu,Utilities}` | MonoBehaviours: board view, HUD, menu, scene loading, best times |
 | `Undermine.Editor` | `Assets/Scripts/Editor` | command line builds and sprite import settings |
 
@@ -50,6 +54,13 @@ first dig, outside the clicked cell and its neighbours (or only outside the clic
 full for that), so the first move never loses. Revealing an empty cell is a breadth-first flood fill with a
 queue, so even a 200×200 board does not hit the stack limit. Every action returns the list of cells it
 revealed, and the view only refreshes those.
+
+In "No guessing" mode the board draws random layouts until `Solver` can clear one from the first dig without
+guessing. The solver only uses deductions a player can make: a number whose hidden neighbours are all mines or all
+safe, the difference between two numbers whose hidden neighbours overlap (one set inside the other), and, near the
+end, the number of kegs left. On Conquest (30×16, 99 kegs) only a few percent of random boards pass, but a check
+takes about 2 ms, so a board is found in tens of milliseconds. Generation stops after 1.5 s; very dense custom
+fields may then fall back to a random board, and `Board.GuessFree` tells whether the guarantee holds.
 
 `GameManager` creates a `Square` per cell, forwards clicks to the board and fits the camera to the board size.
 `GameHud` and `MenuController` bind the UXML documents in `Assets/UI` to the game.
@@ -73,9 +84,10 @@ $UNITY -batchmode -nographics -quit -projectPath Undermine -executeMethod Underm
 $UNITY -batchmode -nographics -quit -projectPath Undermine -executeMethod Undermine.EditorTools.BuildScript.BuildLinux
 ```
 
-EditMode tests cover the board rules (first dig, flood fill, flags, chording, win and loss), difficulty limits
-and time formatting. PlayMode tests load the real scenes, start a game from the menu and check the HUD and the
-end screen.
+EditMode tests cover the board rules (first dig, flood fill, flags, chording, win and loss), the solver (it never
+digs a mine, spots a 50/50, and every "No guessing" board can be solved), difficulty limits and time formatting.
+PlayMode tests load the real scenes, start a game from the menu, plant a banner by holding a field and check the
+HUD and the end screen.
 
 `Undermine.Core` has no Unity references, so [`tests/`](tests) compiles it together with the EditMode tests as a
 plain .NET project:

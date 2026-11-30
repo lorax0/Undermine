@@ -24,6 +24,7 @@ namespace Undermine.Gameplay
 
         public Board Board { get; private set; }
         public Difficulty Difficulty { get; private set; }
+        public bool NoGuess { get; private set; }
         public float ElapsedTime { get; private set; }
 
         private Square[,] squares;
@@ -31,7 +32,8 @@ namespace Undermine.Gameplay
         private void Awake()
         {
             Difficulty = settingsData.Difficulty;
-            Board = Difficulty.CreateBoard();
+            NoGuess = settingsData.NoGuess;
+            Board = Difficulty.CreateBoard(noGuess: NoGuess);
         }
 
         private void Start()
@@ -135,8 +137,8 @@ namespace Undermine.Gameplay
             foreach (Coord mine in Board.MinePositions())
                 squares[mine.X, mine.Y].ShowFlag();
 
-            float? previousBest = BestTimes.Get(Difficulty);
-            bool record = BestTimes.Submit(Difficulty, ElapsedTime);
+            float? previousBest = BestTimes.Get(Difficulty, NoGuess);
+            bool record = BestTimes.Submit(Difficulty, NoGuess, ElapsedTime);
             SoundPlayer.Play(Sound.Victory);
             GameEnded?.Invoke(new GameResult(true, ElapsedTime, record ? ElapsedTime : previousBest, record));
         }
@@ -173,7 +175,7 @@ namespace Undermine.Gameplay
 
             yield return new WaitForSeconds(0.4f);
             SoundPlayer.Play(Sound.Defeat);
-            GameEnded?.Invoke(new GameResult(false, ElapsedTime, BestTimes.Get(Difficulty), false));
+            GameEnded?.Invoke(new GameResult(false, ElapsedTime, BestTimes.Get(Difficulty, NoGuess), false));
         }
     }
 }

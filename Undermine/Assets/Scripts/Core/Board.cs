@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 
 namespace Undermine.Core
 {
@@ -8,6 +9,8 @@ namespace Undermine.Core
         public int Width { get; }
         public int Height { get; }
         public int MineCount { get; }
+        public bool NoGuess { get; }
+        public bool GuessFree { get; private set; }
         public GameState State { get; private set; } = GameState.Ready;
         public int FlagCount { get; private set; }
         public int MinesLeft => MineCount - FlagCount;
@@ -19,7 +22,9 @@ namespace Undermine.Core
         private readonly Random random;
         private int hiddenSafeCells;
 
-        public Board(int width, int height, int mineCount, int? seed = null)
+        private static readonly TimeSpan NoGuessBudget = TimeSpan.FromSeconds(1.5);
+
+        public Board(int width, int height, int mineCount, int? seed = null, bool noGuess = false)
         {
             if (width < 1 || height < 1)
                 throw new ArgumentOutOfRangeException(nameof(width), "Board must be at least 1x1");
@@ -29,6 +34,7 @@ namespace Undermine.Core
             Width = width;
             Height = height;
             MineCount = mineCount;
+            NoGuess = noGuess;
             mines = new bool[width, height];
             adjacent = new int[width, height];
             states = new CellState[width, height];
@@ -174,13 +180,31 @@ namespace Undermine.Core
                 if (!excluded.Contains(c)) candidates.Add(c);
             }
 
+            List<Coord> layout = RandomLayout(candidates);
+            if (NoGuess)
+            {
+                var timer = Stopwatch.StartNew();
+                GuessFree = Solver.IsSolvable(Width, Height, layout, firstClick);
+                while (!GuessFree && timer.Elapsed < NoGuessBudget)
+                {
+                    layout = RandomLayout(candidates);
+                    GuessFree = Solver.IsSolvable(Width, Height, layout, firstClick);
+                }
+            }
+
+            foreach (Coord mine in layout)
+                mines[mine.X, mine.Y] = true;
+            CountAdjacent();
+        }
+
+        private List<Coord> RandomLayout(List<Coord> candidates)
+        {
             for (int i = 0; i < MineCount; i++)
             {
                 int j = random.Next(i, candidates.Count);
                 (candidates[i], candidates[j]) = (candidates[j], candidates[i]);
-                mines[candidates[i].X, candidates[i].Y] = true;
             }
-            CountAdjacent();
+            return candidates.GetRange(0, MineCount);
         }
 
         private void CountAdjacent()

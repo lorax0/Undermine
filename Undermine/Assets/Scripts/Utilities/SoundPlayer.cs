@@ -13,7 +13,20 @@ namespace Undermine.Utilities
         [SerializeField] private AudioClip defeat;
         [SerializeField] private AudioClip click;
 
+        private const string MutedKey = "muted";
+
         private static SoundPlayer instance;
+
+        public static bool Muted
+        {
+            get => PlayerPrefs.GetInt(MutedKey, 0) == 1;
+            set
+            {
+                PlayerPrefs.SetInt(MutedKey, value ? 1 : 0);
+                PlayerPrefs.Save();
+                AudioListener.volume = value ? 0f : 1f;
+            }
+        }
         private AudioSource source;
 
         private void Awake()
@@ -26,6 +39,7 @@ namespace Undermine.Utilities
 
             instance = this;
             source = GetComponent<AudioSource>();
+            AudioListener.volume = Muted ? 0f : 1f;
             DontDestroyOnLoad(gameObject);
         }
 
@@ -42,6 +56,18 @@ namespace Undermine.Utilities
 
         public static void AddClickSounds(VisualElement root) =>
             root.Query<Button>().ForEach(button => button.clicked += () => Play(Sound.Click));
+
+        public static void BindMuteButton(Button button)
+        {
+            button.EnableInClassList("muted", Muted);
+            button.clicked += () => ToggleMute(button);
+        }
+
+        public static void ToggleMute(Button button)
+        {
+            Muted = !Muted;
+            button.EnableInClassList("muted", Muted);
+        }
 
         private AudioClip Clip(Sound sound)
         {

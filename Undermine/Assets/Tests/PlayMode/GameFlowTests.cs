@@ -38,7 +38,7 @@ namespace Undermine.Tests
             var hud = Object.FindFirstObjectByType<GameHud>().GetComponent<UIDocument>().rootVisualElement;
             int expected = game.Board.GetState(new Coord(0, 0)) == CellState.Flagged ? 9 : 10;
             Assert.AreEqual(expected.ToString(), hud.Q<Label>("mines-left").text);
-            Assert.AreEqual("Skirmish", hud.Q<Label>("difficulty").text);
+            StringAssert.StartsWith("Skirmish", hud.Q<Label>("difficulty").text);
         }
 
         [UnityTest]

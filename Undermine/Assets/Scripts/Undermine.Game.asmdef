@@ -2,7 +2,8 @@
     "name": "Undermine.Game",
     "rootNamespace": "Undermine",
     "references": [
-        "Undermine.Core"
+        "Undermine.Core",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

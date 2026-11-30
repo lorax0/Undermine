@@ -110,6 +110,76 @@
     margin-bottom: 40px;
 }
 
+.mode {
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.mode-switch {
+    flex-direction: row;
+    background-color: rgba(20, 10, 4, 0.8);
+    border-width: 2px;
+    border-color: #8c6a43;
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.mode-option {
+    min-width: 220px;
+    height: 48px;
+    margin: 0;
+    border-width: 0;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0);
+    color: #bfa98a;
+    font-size: 26px;
+    -unity-font-definition: url("../Art/Fonts/Cinzel-Bold.ttf");
+    transition-duration: 0.15s;
+    transition-property: background-color, color;
+}
+
+.mode-option:hover {
+    color: var(--cream);
+}
+
+.mode-option.selected {
+    background-color: #8c6a43;
+    color: var(--cream);
+}
+
+.mode-info {
+    margin-top: 8px;
+    font-size: 24px;
+    color: #d9c7a6;
+    text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.9);
+}
+
+.mute-button {
+    width: 64px;
+    height: 64px;
+    margin: 0 16px 0 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("../Art/Icons/sound_on.png");
+    -unity-background-scale-mode: scale-to-fit;
+    transition-duration: 0.12s;
+    transition-property: scale;
+}
+
+.mute-button:hover {
+    scale: 1.1 1.1;
+}
+
+.mute-button.muted {
+    background-image: url("../Art/Icons/sound_off.png");
+}
+
+.mute-button.corner {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+}
+
 .presets {
     flex-direction: row;
     margin-bottom: 28px;

@@ -3,9 +3,17 @@
     <ui:VisualElement class="screen menu">
         <ui:VisualElement class="backdrop" picking-mode="Ignore" />
         <ui:VisualElement class="backdrop-fade" picking-mode="Ignore" />
+        <ui:Button name="mute" tooltip="Sound (M)" class="mute-button corner" />
         <ui:VisualElement class="menu-content">
             <ui:Label text="UNDERMINE" class="title" />
             <ui:Label text="Clear the siege field. Mind the powder kegs." class="subtitle" />
+            <ui:VisualElement class="mode">
+                <ui:VisualElement class="mode-switch">
+                    <ui:Button name="mode-no-guess" text="No guessing" class="mode-option" />
+                    <ui:Button name="mode-classic" text="Classic" class="mode-option" />
+                </ui:VisualElement>
+                <ui:Label name="mode-info" class="mode-info" />
+            </ui:VisualElement>
             <ui:VisualElement class="presets">
                 <ui:Button name="skirmish" class="card parchment">
                     <ui:VisualElement class="card-icon" />
@@ -35,7 +43,7 @@
                 </ui:VisualElement>
                 <ui:Button name="start-custom" text="Start" class="wood-button" />
             </ui:VisualElement>
-            <ui:Label text="Click: dig   ·   Right click or hold: plant a banner   ·   Click a number: dig around it" class="hint" />
+            <ui:Label text="Click: dig   ·   Right click or hold: plant a banner   ·   Click a number: dig around it   ·   R: new field   ·   Esc: menu   ·   M: sound" class="hint" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

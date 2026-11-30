@@ -1,6 +1,7 @@
 using Undermine.Core;
 using Undermine.Utilities;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace Undermine.Gameplay
@@ -16,6 +17,7 @@ namespace Undermine.Gameplay
         private Label timeLabel;
         private Label bestLabel;
         private VisualElement overlay;
+        private Button muteButton;
 
         private void Start()
         {
@@ -25,9 +27,13 @@ namespace Undermine.Gameplay
             bestLabel = root.Q<Label>("best-time");
             overlay = root.Q("overlay");
 
-            root.Q<Label>("difficulty").text = gameManager.Difficulty.Name;
+            root.Q<Label>("difficulty").text = gameManager.NoGuess
+                ? $"{gameManager.Difficulty.Name} · No guessing"
+                : gameManager.Difficulty.Name;
             root.Q("best").EnableInClassList(HiddenClass, gameManager.Difficulty.IsCustom);
-            ShowBest(BestTimes.Get(gameManager.Difficulty));
+            ShowBest(BestTimes.Get(gameManager.Difficulty, gameManager.NoGuess));
+            muteButton = root.Q<Button>("mute");
+            SoundPlayer.BindMuteButton(muteButton);
             root.Q<Button>("restart").clicked += gameManager.Restart;
             root.Q<Button>("menu").clicked += gameManager.LoadMenu;
             root.Q<Button>("play-again").clicked += gameManager.Restart;
@@ -42,6 +48,8 @@ namespace Undermine.Gameplay
 
         private void Update()
         {
+            HandleShortcuts();
+
             Board board = gameManager.Board;
             minesLabel.text = (board.State == GameState.Won ? 0 : board.MinesLeft).ToString();
             timeLabel.text = TimeFormat.Clock(gameManager.ElapsedTime);
@@ -65,6 +73,16 @@ namespace Undermine.Gameplay
 
             ShowBest(result.BestTime);
             overlay.RemoveFromClassList(HiddenClass);
+        }
+
+        private void HandleShortcuts()
+        {
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard == null) return;
+
+            if (keyboard.rKey.wasPressedThisFrame) gameManager.Restart();
+            else if (keyboard.escapeKey.wasPressedThisFrame) gameManager.LoadMenu();
+            else if (keyboard.mKey.wasPressedThisFrame) SoundPlayer.ToggleMute(muteButton);
         }
 
         private void ShowBest(float? best) => bestLabel.text = FormatBest(best);

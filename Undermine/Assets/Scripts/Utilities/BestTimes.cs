@@ -5,24 +5,26 @@ namespace Undermine.Utilities
 {
     public static class BestTimes
     {
-        public static float? Get(Difficulty difficulty)
+        public static float? Get(Difficulty difficulty, bool noGuess)
         {
-            if (difficulty.IsCustom || !PlayerPrefs.HasKey(Key(difficulty))) return null;
-            return PlayerPrefs.GetFloat(Key(difficulty));
+            string key = Key(difficulty, noGuess);
+            if (difficulty.IsCustom || !PlayerPrefs.HasKey(key)) return null;
+            return PlayerPrefs.GetFloat(key);
         }
 
-        public static bool Submit(Difficulty difficulty, float seconds)
+        public static bool Submit(Difficulty difficulty, bool noGuess, float seconds)
         {
             if (difficulty.IsCustom) return false;
 
-            float? best = Get(difficulty);
+            float? best = Get(difficulty, noGuess);
             if (best.HasValue && best.Value <= seconds) return false;
 
-            PlayerPrefs.SetFloat(Key(difficulty), seconds);
+            PlayerPrefs.SetFloat(Key(difficulty, noGuess), seconds);
             PlayerPrefs.Save();
             return true;
         }
 
-        private static string Key(Difficulty difficulty) => $"best_time.{difficulty.Name}";
+        private static string Key(Difficulty difficulty, bool noGuess) =>
+            noGuess ? $"best_time.{difficulty.Name}.no_guess" : $"best_time.{difficulty.Name}";
     }
 }

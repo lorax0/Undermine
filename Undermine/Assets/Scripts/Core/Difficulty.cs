@@ -38,7 +38,7 @@ namespace Undermine.Core
 
         public static int MaxMines(int width, int height) => Math.Max(1, (int)(width * height * MaxDensity));
 
-        public Board CreateBoard(int? seed = null) => new Board(Width, Height, Mines, seed);
+        public Board CreateBoard(int? seed = null, bool noGuess = false) => new Board(Width, Height, Mines, seed, noGuess);
 
         public bool Equals(Difficulty other) =>
             Name == other.Name && Width == other.Width && Height == other.Height && Mines == other.Mines;
